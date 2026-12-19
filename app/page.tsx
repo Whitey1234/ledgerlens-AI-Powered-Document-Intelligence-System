@@ -21,7 +21,7 @@ type Invoice = {
   validation?: { is_valid: boolean; requires_manual_review: boolean; errors: { field: string; message: string }[]; warnings: { field: string; message: string }[] };
 };
 type ChatMessage = { role: "user" | "assistant"; content: string; sources?: { document_id: string; filename: string }[] };
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_URL || "";
 const supported = ".pdf,.jpg,.jpeg,.png,.tif,.tiff,.xlsx,.xls,.csv";
 const money = (value?: number | null, currency?: string | null) => value == null ? "—" : `${currency || ""} ${Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`.trim();
 
